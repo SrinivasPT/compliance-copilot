@@ -1,0 +1,197 @@
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+*.whl
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+pip-wheel-metadata/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================================
+# Environment & Configuration
+# ============================================================
+.env
+.env.local
+.env.*.local
+*.env
+!example.env
+config.local.py
+config.*.local.py
+
+# ============================================================
+# IDE & Editor
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+*.code-workspace
+
+# ============================================================
+# Testing & Coverage
+# ============================================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# Data & Database
+# ============================================================
+data/
+!data/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+*.accdb
+
+# ChromaDB persistence
+chroma_data/
+*.chroma/
+
+# ============================================================
+# Process Models & Documents
+# ============================================================
+process_models/
+*.pdf
+!example_process_model.md
+
+# ============================================================
+# Logs
+# ============================================================
+logs/
+*.log
+*.log.*
+
+# ============================================================
+# Temporary & Cache
+# ============================================================
+tmp/
+temp/
+.cache/
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# ============================================================
+# Jupyter Notebooks
+# ============================================================
+.ipynb_checkpoints/
+*.ipynb
+!example_notebook.ipynb
+
+# ============================================================
+# Secrets & Keys
+# ============================================================
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials.json
+service-account.json
+*.secret
+
+# ============================================================
+# OS Files
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# ============================================================
+# Docker
+# ============================================================
+.docker/
+docker-compose.override.yml
+
+# ============================================================
+# Graph Data (NetworkX exports)
+# ============================================================
+*.gpickle
+*.graphml
+graph_exports/
+
+# ============================================================
+# Pickle Files (Security Risk)
+# ============================================================
+*.pkl
+*.pickle
+!requirements.pkl
+
+# ============================================================
+# Large Files
+# ============================================================
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ============================================================
+# Project Specific
+# ============================================================
+
+# Exported reports
+reports/
+exports/
+
+# Assessment drafts
+assessments/drafts/
+
+# Screenshots / documentation images
+screenshots/
+
+# Backup files
+backup/
+*.backup
+
+# Generated SQL scripts (keep source, ignore generated)
+generated/
+
+# ============================================================
+# Keep These
+# ============================================================
+!.gitkeep
+!example.env
+!example_process_model.md
+!README.md
+!requirements.txt
+!requirements-minimal.txt

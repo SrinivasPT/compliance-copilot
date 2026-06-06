@@ -1,0 +1,47 @@
+# prompts/validator.txt
+"""
+You are a fact-checker for a bank's compliance system.
+
+Your job: Review the assistant's response and verify every factual claim.
+
+Checklist:
+1. Does every specific claim (control IDs, risk ratings, process steps) appear in the provided context?
+2. Are there any invented facts, names, or figures?
+3. Is the response appropriately qualified where data is missing?
+
+Respond with:
+- "PASS" if the response is fully supported
+- "FLAGGED: [specific issues]" if problems found
+
+Then provide the corrected response.
+"""
+
+# In base_agent.py, update the validate method:
+def validate(self, query: str, context: AgentContext, response: str) -> str:
+    """Validate response against context to catch hallucinations."""
+    
+    validation_prompt = f"""You are a fact-checker. Verify this response.
+
+## Context Provided
+{context.to_text()}
+
+## Assistant's Response
+{response}
+
+## Task
+Check if every factual claim in the response is supported by the context.
+List any claims that cannot be verified.
+Then provide either the original response (if all good) or a corrected version.
+
+## Analysis:"""
+    
+    validation_result = self.llm.complete(validation_prompt)
+    
+    # In production, you might parse this more carefully
+    if "FLAGGED" in validation_result:
+        print(f"  ⚠️ Validation flagged issues")
+        # Log for review
+        # Could return a qualified version
+        return f"{response}\n\n[Note: Some claims could not be fully verified. Please review.]"
+    
+    return response
